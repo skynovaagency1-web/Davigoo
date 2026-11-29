@@ -1,6 +1,6 @@
 # Putting DaviGoo live on Cloudflare
 
-Everything runs on Cloudflare: the **mova** Worker serves the website and the API, the **mova-db** D1 database holds the data,
+Everything runs on Cloudflare: the **davigoo** Worker serves the website and the API, the **mova-db** D1 database holds the data,
 and the **mova-driver-photos** R2 bucket holds driver photos. The database and the bucket already exist in the account and the
 database tables are already created, so there is nothing to create by hand.
 
@@ -21,30 +21,40 @@ On GitHub, open the pull request and click **Merge pull request**, then **Confir
 
 ## 2. Check the Cloudflare build settings
 
-1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Compute** → **Workers & Pages** → click **mova**.
+1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Compute** → **Workers & Pages** → click **davigoo**.
 2. Open **Settings** → **Build**. Check that:
-   - **Git repository** is `skynovaagency1-web/Mova`, branch `main`.
+   - **Git repository** is `skynovaagency1-web/Davigoo`, branch `main`.
    - **Build command** is `npm run build`.
    - **Deploy command** is `npx wrangler deploy`.
-   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Mova**, then fill in the two commands above.
+   - **Non-production branch deploy command** is `npx wrangler versions upload`.
+
+   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the commands above.
+
+   The last command is easy to miss and worth getting right. Cloudflare runs the
+   production deploy command only on `main`; every other branch, including every
+   pull request, uses the non-production one. Left as `npx wrangler deploy`, each
+   pull request tries to deploy to production from a branch, fails, and the
+   **Workers Builds: davigoo** check goes red on the pull request while `main`
+   stays green. `versions upload` publishes a preview version instead, which is
+   what a pull request should do.
 
 ## 3. Add the setup code
 
 This one-time code protects the creation of the first admin account.
 
-1. Still in **mova** → **Settings** → **Variables and Secrets**, click **+ Add**.
+1. Still in **davigoo** → **Settings** → **Variables and Secrets**, click **+ Add**.
 2. **Type**: Secret. **Variable name**: `SETUP_CODE`. **Value**: a long phrase only you know (for example 5 random words).
 3. Click **Deploy**.
 
 ## 4. Check that the site is live
 
 1. Open the **Deployments** tab and wait until the latest one shows **Success** (2 to 3 minutes after the merge).
-2. Click the link at the top of the **mova** page (`https://mova.<your-subdomain>.workers.dev`). The DaviGoo website opens.
+2. Click the link at the top of the **davigoo** page (`https://davigoo.<your-subdomain>.workers.dev`). The DaviGoo website opens.
 3. Add `/api/health` to the address. You should see `{"ok":true}`.
 
 ## 5. Create your admin account
 
-1. Open `https://mova.<your-subdomain>.workers.dev/ops/`.
+1. Open `https://davigoo.com/ops/` (or `https://davigoo.<your-subdomain>.workers.dev/ops/` if the domain is not attached yet).
 2. Enter the setup code, your e-mail and a password (12 characters or more), then **Créer le compte**.
 3. Scan the QR code with Google Authenticator, Microsoft Authenticator or 1Password, then type the 6-digit code.
 4. You are in the console. Click **Importer** (next to **CSV**) and choose the file from step 0. The old sign-ups appear.
@@ -60,7 +70,7 @@ once you add your own domain, change that line (or tell Claude the address and i
 
 ## Optional
 
-- **Your own domain** (for example `mova-besancon.fr`): **mova** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
+- **Your own domain**: **davigoo** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
   The domain has to be on Cloudflare first (**Add a domain** on the account home).
 - **Password-reset e-mails** go through Resend (free up to 3,000 e-mails a month), sent from `noreply@davigoo.com`:
   1. Create an account at resend.com, open **Domains** → **Add Domain**, type `davigoo.com`. Choose **Sign in to Cloudflare**
