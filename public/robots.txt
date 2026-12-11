@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ops/
+Disallow: /app
+Disallow: /reinitialiser
+
+Sitemap: https://davigoo.com/sitemap.xml
