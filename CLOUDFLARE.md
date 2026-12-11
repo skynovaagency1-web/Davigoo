@@ -26,17 +26,8 @@ On GitHub, open the pull request and click **Merge pull request**, then **Confir
    - **Git repository** is `skynovaagency1-web/Davigoo`, branch `main`.
    - **Build command** is `npm run build`.
    - **Deploy command** is `npx wrangler deploy`.
-   - **Non-production branch deploy command** is `npx wrangler versions upload`.
-
-   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the commands above.
-
-   The last command is easy to miss and worth getting right. Cloudflare runs the
-   production deploy command only on `main`; every other branch, including every
-   pull request, uses the non-production one. Left as `npx wrangler deploy`, each
-   pull request tries to deploy to production from a branch, fails, and the
-   **Workers Builds: davigoo** check goes red on the pull request while `main`
-   stays green. `versions upload` publishes a preview version instead, which is
-   what a pull request should do.
+   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the two commands above.
+   The repository was renamed from Mova to Davigoo. If **Build** shows "disconnected from your Git account", click **Manage** and give the Cloudflare GitHub app access to **Davigoo**.
 
 ## 3. Add the setup code
 
@@ -54,7 +45,7 @@ This one-time code protects the creation of the first admin account.
 
 ## 5. Create your admin account
 
-1. Open `https://davigoo.com/ops/` (or `https://davigoo.<your-subdomain>.workers.dev/ops/` if the domain is not attached yet).
+1. Open `https://davigoo.<your-subdomain>.workers.dev/ops/`.
 2. Enter the setup code, your e-mail and a password (12 characters or more), then **Créer le compte**.
 3. Scan the QR code with Google Authenticator, Microsoft Authenticator or 1Password, then type the 6-digit code.
 4. You are in the console. Click **Importer** (next to **CSV**) and choose the file from step 0. The old sign-ups appear.
@@ -70,7 +61,7 @@ once you add your own domain, change that line (or tell Claude the address and i
 
 ## Optional
 
-- **Your own domain**: **davigoo** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
+- **Your own domain** (for example `mova-besancon.fr`): **mova** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
   The domain has to be on Cloudflare first (**Add a domain** on the account home).
 - **Password-reset e-mails** go through Resend (free up to 3,000 e-mails a month), sent from `noreply@davigoo.com`:
   1. Create an account at resend.com, open **Domains** → **Add Domain**, type `davigoo.com`. Choose **Sign in to Cloudflare**
