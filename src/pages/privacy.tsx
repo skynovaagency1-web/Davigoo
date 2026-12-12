@@ -42,6 +42,7 @@ const sections: Section[] = [
         <Table
           rows={[
             ["Liste d'attente passagers : e-mail, et si vous les indiquez prénom, commune, trajet habituel", "Vous prévenir de l'ouverture et choisir la zone du pilote", "Consentement"],
+            ["Formulaire de contact : nom, e-mail, sujet, message", "Répondre à votre message", "Consentement"],
             ["Formulaire chauffeurs : prénom, e-mail, et si vous les indiquez téléphone, commune, disponibilités, carte VTC déclarée", "Recruter les premiers chauffeurs", "Consentement"],
           ]}
         />
@@ -106,6 +107,7 @@ const sections: Section[] = [
     body: (
       <ul>
         <li>Liste d'attente : jusqu'au lancement du service, au plus 24 mois après l'inscription.</li>
+        <li>Messages du formulaire de contact : au plus un an après notre réponse.</li>
         <li>Compte : tant qu'il est actif, puis suppression dans les 30 jours suivant votre demande de clôture.</li>
         <li>Courses : 3 ans après la course, pour la gestion des réclamations et litiges.</li>
         <li>Position du chauffeur : effacée automatiquement à la fin ou à l'annulation de la course.</li>
@@ -163,7 +165,7 @@ export default function Privacy() {
     <LegalLayout
       current="confidentialite.html"
       title="Confidentialité"
-      updated="2 novembre 2026"
+      updated="12 décembre 2026"
       intro={<p>Les données que DaviGoo utilise, pourquoi, qui les voit et combien de temps elles sont gardées. En clair.</p>}
       sections={sections}
     />

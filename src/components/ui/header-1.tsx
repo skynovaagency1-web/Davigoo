@@ -15,7 +15,7 @@ const links = [
   { label: "FAQ", href: "/faq.html", page: "faq" },
 ];
 
-export type SitePage = (typeof links)[number]["page"] | "home";
+export type SitePage = (typeof links)[number]["page"] | "home" | "apropos" | "contact" | "tarifs";
 
 export function Header({ current = "home" }: { current?: SitePage }) {
   const scrolled = useScroll(10);
