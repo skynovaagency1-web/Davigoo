@@ -8,7 +8,10 @@ const links = [
   { title: "Sécurité", href: "/securite.html" },
   { title: "Devenir chauffeur", href: "/chauffeurs.html" },
   { title: "Liste d'attente", href: "/#liste-attente" },
+  { title: "Tarifs", href: "/tarifs.html" },
   { title: "FAQ", href: "/faq.html" },
+  { title: "À propos", href: "/a-propos.html" },
+  { title: "Contact", href: "/contact.html" },
   { title: "Prototype d'app", href: "/app.html" },
   { title: "Mentions légales", href: "/mentions-legales.html" },
   { title: "Conditions d'utilisation", href: "/cgu.html" },
@@ -32,9 +35,9 @@ export default function FooterSection() {
           <span className="inline-flex items-center gap-2">
             <MapPin className="size-4" /> Besançon, Doubs
           </span>
-          <span className="inline-flex items-center gap-2">
-            <Mail className="size-4" /> Contact à définir
-          </span>
+          <a href="/contact.html" className="inline-flex items-center gap-2 hover:text-foreground">
+            <Mail className="size-4" /> Nous écrire
+          </a>
         </div>
         <p className="max-w-2xl text-xs text-muted-foreground">
           DaviGoo est un nom de travail, non vérifié juridiquement. Service en préparation : aucune course ni aucun paiement

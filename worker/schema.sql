@@ -168,3 +168,15 @@ create table if not exists push_messages (
   created_by text,
   created_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+
+-- Contact form (worker/src/contact.ts also creates this on first use).
+create table if not exists contact_messages (
+  id integer primary key autoincrement,
+  created_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  name text not null check (length(name) <= 80),
+  email text not null check (length(email) <= 200),
+  topic text not null,
+  message text not null check (length(message) <= 3000),
+  status text not null default 'new' check (status in ('new','answered','closed')),
+  updated_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);

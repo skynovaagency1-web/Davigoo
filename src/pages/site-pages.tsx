@@ -16,7 +16,7 @@ import { useCases } from "@/lib/use-cases";
 type Item = { icon: React.ComponentType<{ className?: string }>; title: string; text: string };
 
 /** Row of glass cards, each with an icon, a title and a line of text. */
-function GlassCards({ items, cols = 3 }: { items: Item[]; cols?: 2 | 3 }) {
+export function GlassCards({ items, cols = 3 }: { items: Item[]; cols?: 2 | 3 }) {
   return (
     <ul className={`grid grid-cols-2 gap-5 ${cols === 3 ? "lg:grid-cols-3" : ""}`}>
       {items.map((it) => (
@@ -32,7 +32,7 @@ function GlassCards({ items, cols = 3 }: { items: Item[]; cols?: 2 | 3 }) {
   );
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+export function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="container py-12">
       <h2 className="mb-8 font-display text-4xl sm:text-5xl">{title}</h2>
@@ -41,7 +41,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function Estimate() {
+export function Estimate() {
   return (
     <section className="container py-12">
       <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
@@ -184,11 +184,11 @@ export function FaqPage() {
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-1 size-5 shrink-0" />
             <p className="text-muted-foreground">
-              Une autre question ? L'adresse de contact sera publiée à l'ouverture. D'ici là, rejoignez la liste d'attente pour être prévenu.
+              Une autre question ? Écrivez-nous depuis la page Contact, nous vous répondons depuis Besançon.
             </p>
           </div>
-          <a href="/#liste-attente" className={buttonVariants({ variant: "glassStrong" })}>
-            Rejoindre la liste
+          <a href="/contact.html" className={buttonVariants({ variant: "glassStrong" })}>
+            Nous contacter
           </a>
         </div>
       </section>
