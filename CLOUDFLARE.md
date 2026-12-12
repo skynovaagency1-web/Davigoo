@@ -26,17 +26,8 @@ On GitHub, open the pull request and click **Merge pull request**, then **Confir
    - **Git repository** is `skynovaagency1-web/Davigoo`, branch `main`.
    - **Build command** is `npm run build`.
    - **Deploy command** is `npx wrangler deploy`.
-   - **Non-production branch deploy command** is `npx wrangler versions upload`.
-   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the commands above.
+   If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the two commands above.
    The repository was renamed from Mova to Davigoo. If **Build** shows "disconnected from your Git account", click **Manage** and give the Cloudflare GitHub app access to **Davigoo**.
-
-   The non-production command is easy to miss and worth getting right. Cloudflare
-   runs the production deploy command only on `main`; every other branch,
-   including every pull request, uses the non-production one. Left as
-   `npx wrangler deploy`, each pull request tries to deploy to production from a
-   branch, fails, and the **Workers Builds: davigoo** check goes red on the pull
-   request while `main` stays green. `versions upload` publishes a preview
-   version instead, which is what a pull request should do.
 
 ## 3. Add the setup code
 
