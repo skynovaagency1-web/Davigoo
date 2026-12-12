@@ -61,7 +61,7 @@ once you add your own domain, change that line (or tell Claude the address and i
 
 ## Optional
 
-- **Your own domain** (for example `mova-besancon.fr`): **mova** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
+- **Your own domain**: **davigoo** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
   The domain has to be on Cloudflare first (**Add a domain** on the account home).
 - **Password-reset e-mails** go through Resend (free up to 3,000 e-mails a month), sent from `noreply@davigoo.com`:
   1. Create an account at resend.com, open **Domains** → **Add Domain**, type `davigoo.com`. Choose **Sign in to Cloudflare**
