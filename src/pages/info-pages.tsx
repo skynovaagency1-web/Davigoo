@@ -3,7 +3,9 @@ import { Banknote, CheckCircle2, Clock, Eye, HeartHandshake, Loader2, MapPin, Mo
 import { PageShell } from "@/components/page-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { glassInputClass as inputClass } from "@/components/ui/consent";
-import { CATEGORIES } from "@/lib/demo-data";
+import { CATEGORIES, PLACES, estimateRide } from "@/lib/demo-data";
+import VitraPricing, { type VitraPlan } from "@/components/ui/vitra-glass-pricing";
+import { PLACE_PHOTOS } from "@/lib/place-photos";
 import { api } from "@/lib/api";
 import { Block, Estimate, GlassCards } from "@/pages/site-pages";
 
@@ -218,6 +220,22 @@ export function AboutPage() {
   );
 }
 
+const EXAMPLE_FROM = PLACES.find((p) => p.id === "viotte")!;
+const EXAMPLE_TO = PLACES.find((p) => p.id === "chu")!;
+const FEATURES: Record<string, string[]> = {
+  standard: ["Berline, jusqu'à 4 passagers", "Bagages courants", "Prix affiché avant de confirmer", "Chauffeur vérifié"],
+  confort: ["Berline premium, 4 passagers", "Plus d'espace et de confort", "Idéal pour les gares et rendez-vous", "Chauffeur vérifié"],
+  van: ["Jusqu'à 7 passagers", "Grands bagages, groupes, familles", "Un seul véhicule pour tous", "Chauffeur vérifié"],
+};
+const VEHICLE_PLANS: VitraPlan[] = CATEGORIES.map((c) => ({
+  id: c.id,
+  name: c.label,
+  monthly: estimateRide(EXAMPLE_FROM.id, EXAMPLE_TO.id, c.id, "12:00")?.price ?? 0,
+  yearly: estimateRide(EXAMPLE_FROM.id, EXAMPLE_TO.id, c.id, "23:00")?.price ?? 0,
+  features: FEATURES[c.id],
+  popular: c.id === "standard",
+}));
+
 export function PricesPage() {
   return (
     <PageShell
@@ -245,17 +263,33 @@ export function PricesPage() {
           ]}
         />
       </Block>
-      <Block title="Trois gammes de véhicules">
-        <ul className="grid gap-5 sm:grid-cols-3">
-          {CATEGORIES.map((c) => (
-            <li key={c.id} className="lg-panel p-6">
-              <p className="text-xl font-semibold">{c.label}</p>
-              <p className="mt-1 text-muted-foreground">{c.hint}</p>
-              <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">{c.seats} places</p>
-            </li>
-          ))}
-        </ul>
-      </Block>
+      <section className="container py-12">
+        <h2 className="mb-3 font-display text-4xl sm:text-5xl">Trois gammes de véhicules</h2>
+        <p className="mb-8 max-w-2xl text-muted-foreground">
+          Exemple pour un trajet {EXAMPLE_FROM.short} → {EXAMPLE_TO.short}. Activez le tarif de nuit pour voir le supplément. Montants fictifs.
+        </p>
+        <VitraPricing
+          plans={VEHICLE_PLANS}
+          image={PLACE_PHOTOS.citadelle.uri}
+          currency="€"
+          frenchFormat
+          ctaLabel="Rejoindre la liste"
+          labels={{
+            switch: "Tarif de nuit (21 h – 6 h)",
+            per: "",
+            meta: (_p, night) => (night ? "Exemple de nuit, prix fictif" : "Exemple de jour, prix fictif"),
+            badge: "+20 %",
+            popular: "Le plus demandé",
+            free: "Gratuit",
+            done: "C'est noté",
+            announceOn: "Tarif de nuit affiché.",
+            announceOff: "Tarif de jour affiché.",
+            section: "Tarifs par gamme de véhicule",
+          }}
+          onSelect={() => window.location.assign("/#liste-attente")}
+        />
+        <p className="mt-3 text-xs text-muted-foreground">Photo : Citadelle de Besançon, {PLACE_PHOTOS.citadelle.credit}, Wikimedia Commons.</p>
+      </section>
       <Block title="Ce qui est déjà décidé">
         <div className="lg-panel p-6 sm:p-8">
           <ul className="grid gap-3 text-muted-foreground">
