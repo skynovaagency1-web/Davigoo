@@ -56,7 +56,8 @@ export async function novaRoutes(env: Env, req: Request, path: string): Promise<
     headers: { Authorization: `Bearer ${env.RETELL_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       agent_id: env.RETELL_AGENT_ID,
-      agent_override: { agent: { max_call_duration_ms: MAX_CALL_MS } },
+      // "Pas d'enregistrement": Retell keeps no recording, transcript or logs, only basic call attributes.
+      agent_override: { agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only" } },
       metadata: { source: "davigoo.com/test-nova" },
       retell_llm_dynamic_variables: { page_language: lang },
     }),
