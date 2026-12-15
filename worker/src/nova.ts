@@ -1,4 +1,4 @@
-// "Parler à Nova": the browser asks this route for a Retell web call and gets back only what it needs to
+// "Parler à Nova" (homepage + /test-nova): the browser asks this route for a Retell web call and gets back only what it needs to
 // join it (the short-lived access token and connection details). The Retell API key never leaves the Worker.
 // Protection: davigoo.com origin only, Cloudflare Turnstile, 3 calls per visitor per hour, a daily cap for
 // the whole site, and a 5-minute maximum call length (enforced by Retell, and again in the browser).
@@ -66,7 +66,7 @@ export async function novaRoutes(env: Env, req: Request, path: string): Promise<
         agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only" },
         retell_llm: { begin_message: GREETING[lang] },
       },
-      metadata: { source: "davigoo.com/test-nova" },
+      metadata: { source: "davigoo.com" },
       retell_llm_dynamic_variables: { page_language: lang },
     }),
   });

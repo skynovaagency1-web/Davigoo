@@ -13,6 +13,8 @@ type Phase = "closed" | "intro" | "connecting" | "live" | "ended" | "error";
 const T = {
   fr: {
     fab: "Parler à Nova",
+    nudge: "Besoin d'aide ? Je suis Nova, parlez-moi.",
+    nudgeClose: "Masquer",
     title: "Parler à Nova",
     sub: "La réceptionniste vocale de DaviGoo",
     notice: "Vous parlez avec une IA. Pas d'enregistrement. Nova ne donne pas de prix : le tarif fixe est confirmé par SMS.",
@@ -39,6 +41,8 @@ const T = {
   },
   en: {
     fab: "Talk to Nova",
+    nudge: "Need help? I'm Nova, talk to me.",
+    nudgeClose: "Hide",
     title: "Talk to Nova",
     sub: "DaviGoo's voice receptionist",
     notice: "You are talking to an AI. Nothing is recorded. Nova does not give prices: the fixed fare is confirmed by text message.",
@@ -105,6 +109,19 @@ export function NovaButton({ privacyHref = "/confidentialite" }: { privacyHref?:
   const [token, setToken] = useState<string | null>(null);
   const [talking, setTalking] = useState(false);
   const [left, setLeft] = useState(5 * 60 * 1000);
+  const [nudge, setNudge] = useState(false);
+  const [nudgeOff, setNudgeOff] = useState(() => sessionStorage.getItem("nova-nudge-off") === "1");
+
+  // Every minute, a small bubble asks if the visitor needs help (shown 8 s; can be hidden for the visit).
+  useEffect(() => {
+    if (nudgeOff || phase !== "closed" || !enabled) { setNudge(false); return; }
+    let hide: number | undefined;
+    const every = window.setInterval(() => {
+      setNudge(true);
+      hide = window.setTimeout(() => setNudge(false), 8000);
+    }, 60_000);
+    return () => { clearInterval(every); if (hide) clearTimeout(hide); };
+  }, [nudgeOff, phase, enabled]);
 
   const tsBox = useRef<HTMLDivElement>(null);
   const tsId = useRef<string | null>(null);
@@ -224,20 +241,39 @@ export function NovaButton({ privacyHref = "/confidentialite" }: { privacyHref?:
 
   return (
     <>
-      {/* Floating round button */}
+      {nudge && phase === "closed" && (
+        <div role="status" className="nova-nudge fixed z-50 flex max-w-[16rem] items-start gap-2.5 rounded-2xl rounded-br-sm py-2.5 pl-2.5 pr-3 text-sm bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+5rem)] right-5 sm:bottom-[7.5rem] sm:right-8">
+          <img src="/nova-192.webp" alt="" width={32} height={32} className="mt-0.5 size-8 shrink-0 rounded-full border border-[#e8cfae]/60 object-cover" />
+          <button type="button" onClick={() => { setNudge(false); setPhase("intro"); }} className="text-left">
+            <span className="block text-xs font-semibold text-[#e8cfae]">Nova</span>
+            {t.nudge}
+          </button>
+          <button type="button" aria-label={t.nudgeClose} onClick={() => { setNudge(false); setNudgeOff(true); sessionStorage.setItem("nova-nudge-off", "1"); }}
+            className="-mr-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-full text-[#f6efe7]/70 hover:bg-white/10">
+            <X className="size-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Floating round button: Nova's portrait with a mic badge (label pill on larger screens) */}
       <button
         type="button"
         onClick={() => (phase === "closed" ? setPhase("intro") : undefined)}
         aria-label={t.fab}
         title={t.fab}
         className={cn(
-          "nova-fab fixed z-50 grid size-16 place-items-center rounded-full text-[#f6efe7] transition-transform duration-200 hover:scale-105 active:scale-95",
+          "group fixed z-50 flex items-center gap-3 transition-transform duration-200 hover:scale-[1.03] active:scale-95",
           "bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 sm:bottom-8 sm:right-8",
           phase !== "closed" && "pointer-events-none scale-90 opacity-0",
         )}
       >
-        <Mic className="size-6" strokeWidth={1.8} aria-hidden />
-        <span className="sr-only">{t.fab}</span>
+        <span className="nova-pill hidden rounded-full px-4 py-2 text-sm font-medium sm:block">{t.fab}</span>
+        <span className="nova-fab relative block size-16 rounded-full sm:size-[72px]">
+          <img src="/nova-192.webp" alt="" width={72} height={72} className="size-full rounded-full object-cover" />
+          <span className="absolute -bottom-0.5 -right-0.5 grid size-6 place-items-center rounded-full border border-[#e8cfae]/70 bg-[#2c251d] text-[#f6efe7]">
+            <Mic className="size-3.5" strokeWidth={2} aria-hidden />
+          </span>
+        </span>
       </button>
 
       {phase !== "closed" && (
@@ -245,9 +281,12 @@ export function NovaButton({ privacyHref = "/confidentialite" }: { privacyHref?:
           <button type="button" aria-label={t.close} className="absolute inset-0 bg-[#2c251d]/25 backdrop-blur-[2px]" onClick={inCall ? undefined : close} />
           <div className="menu-panel relative m-3 w-[calc(100%-1.5rem)] max-w-sm p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:m-0 sm:pb-5">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="flex items-center gap-3">
+                <img src="/nova-192.webp" alt="" width={48} height={48} className="size-12 rounded-full border border-[#e8cfae]/60 object-cover" />
+                <div>
                 <h2 id="nova-title" className="font-display text-3xl leading-none">{t.title}</h2>
                 <p className="mt-1 text-sm text-[#f6efe7]/70">{t.sub}</p>
+                </div>
               </div>
               {!inCall && (
                 <button type="button" onClick={close} aria-label={t.close} className="grid size-11 shrink-0 place-items-center rounded-full text-[#f6efe7]/80 hover:bg-white/10">
@@ -282,7 +321,9 @@ export function NovaButton({ privacyHref = "/confidentialite" }: { privacyHref?:
 
             {inCall && (
               <div className="mt-6 flex flex-col items-center">
-                <div ref={orb} className={cn("nova-orb", phase === "connecting" && "nova-orb--wait", talking && "nova-orb--talk")} aria-hidden />
+                <div ref={orb} className={cn("nova-orb", phase === "connecting" && "nova-orb--wait", talking && "nova-orb--talk")} aria-hidden>
+                  <img src="/nova-512.webp" alt="" width={148} height={148} className="size-full rounded-full object-cover" />
+                </div>
                 <p className="mt-6 text-base" aria-live="polite">
                   {phase === "connecting" ? t.connecting : talking ? t.speaking : t.listening}
                 </p>
