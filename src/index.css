@@ -153,3 +153,24 @@
 }
 
 @property --hb-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* "Parler à Nova" voice button (src/components/nova-button.tsx): espresso glass disc with a bronze ring,
+   bronze call-to-action, and a breathing bronze orb that swells with Nova's voice (--v = 0..1). */
+.nova-fab { background: radial-gradient(120% 120% at 30% 20%, #5a4434 0%, #2c251d 60%);
+  border: 1px solid rgba(232,200,160,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,245,230,0.35), 0 0 0 6px rgba(201,164,126,0.18), 0 18px 34px -12px rgba(40,24,12,0.6); }
+.nova-fab::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 1px solid rgba(201,164,126,0.5);
+  animation: nova-ping 2.6s ease-out infinite; pointer-events: none; }
+.nova-cta { color: #2c251d; background: linear-gradient(180deg, #e8cfae, #c9a47e); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 22px -12px rgba(201,164,126,0.8); }
+.nova-cta:not(:disabled):hover { filter: brightness(1.05); }
+.nova-orb { --v: 0; width: 148px; height: 148px; border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff4e4 0%, #e8cfae 22%, #c9a47e 48%, #7a5a40 78%, #3a2c20 100%);
+  box-shadow: 0 0 calc(30px + var(--v) * 60px) rgba(232,190,140,calc(0.35 + var(--v) * 0.45)), inset -10px -14px 30px rgba(40,24,12,0.45);
+  transform: scale(calc(0.92 + var(--v) * 0.16)); transition: transform 90ms linear, box-shadow 90ms linear;
+  animation: nova-breathe 3.2s ease-in-out infinite; }
+.nova-orb--wait { animation: nova-wait 1.1s ease-in-out infinite; }
+.nova-orb--talk { filter: saturate(1.2) brightness(1.05); }
+@keyframes nova-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes nova-breathe { 0%, 100% { border-radius: 999px; } 50% { border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%; } }
+@keyframes nova-wait { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nova-fab::after, .nova-orb, .nova-orb--wait { animation: none; } }

@@ -1,0 +1,8 @@
+# Copy to .dev.vars for `npm run dev:api` (never commit .dev.vars). On the live site these go in
+# Cloudflare > Workers > davigoo > Settings > Variables and Secrets (as Secrets).
+RETELL_API_KEY=
+RETELL_AGENT_ID=
+# Turnstile test keys (always pass). Replace with your real widget keys on the live site.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+NOVA_ALLOWED_ORIGINS=http://localhost:5173

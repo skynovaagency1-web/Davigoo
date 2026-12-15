@@ -10,6 +10,13 @@ export interface Env {
   RESEND_API_KEY?: string;
   EMAIL?: { send(msg: { from: string; to: string; subject: string; text: string; html?: string }): Promise<unknown> };
   MAIL_FROM?: string;
+  /** "Parler à Nova" voice button (worker/src/nova.ts): Retell secrets, Turnstile keys, optional limits. */
+  RETELL_API_KEY?: string;
+  RETELL_AGENT_ID?: string;
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  NOVA_ALLOWED_ORIGINS?: string;
+  NOVA_DAILY_CAP?: string;
 }
 
 /** An error whose code the apps translate into French (see errorText in the clients). */
