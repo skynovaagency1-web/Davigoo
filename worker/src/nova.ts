@@ -7,6 +7,10 @@ import { ApiError, body, clientIp, json, limit, type Env } from "./lib";
 const MAX_CALL_MS = 5 * 60 * 1000;
 const PER_VISITOR_PER_HOUR = 3;
 const DEFAULT_DAILY_CAP = 40;
+const GREETING = {
+  fr: "Bonjour, ici Nova, l'assistante vocale de DaviGoo. Comment puis-je vous aider ?",
+  en: "Hello, this is Nova, DaviGoo's voice assistant. How can I help you?",
+} as const;
 const DEFAULT_ORIGINS = "https://davigoo.com,https://www.davigoo.com";
 
 const allowedOrigins = (env: Env) => (env.NOVA_ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(",").map((s) => s.trim()).filter(Boolean);
@@ -57,7 +61,11 @@ export async function novaRoutes(env: Env, req: Request, path: string): Promise<
     body: JSON.stringify({
       agent_id: env.RETELL_AGENT_ID,
       // "Pas d'enregistrement": Retell keeps no recording, transcript or logs, only basic call attributes.
-      agent_override: { agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only" } },
+      // The language picked on the page (FR/EN) sets Nova's first sentence; French + English lets her follow the caller.
+      agent_override: {
+        agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only", language: ["fr-FR", "en-US"] },
+        retell_llm: { begin_message: GREETING[lang] },
+      },
       metadata: { source: "davigoo.com/test-nova" },
       retell_llm_dynamic_variables: { page_language: lang },
     }),
