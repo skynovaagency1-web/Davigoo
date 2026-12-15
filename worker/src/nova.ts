@@ -61,9 +61,9 @@ export async function novaRoutes(env: Env, req: Request, path: string): Promise<
     body: JSON.stringify({
       agent_id: env.RETELL_AGENT_ID,
       // "Pas d'enregistrement": Retell keeps no recording, transcript or logs, only basic call attributes.
-      // The language picked on the page (FR/EN) sets Nova's first sentence; French + English lets her follow the caller.
+      // The language picked on the page (FR/EN) sets Nova's first sentence; the agent's language setting in Retell must allow French and English.
       agent_override: {
-        agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only", language: ["fr-FR", "en-US"] },
+        agent: { max_call_duration_ms: MAX_CALL_MS, data_storage_setting: "basic_attributes_only" },
         retell_llm: { begin_message: GREETING[lang] },
       },
       metadata: { source: "davigoo.com/test-nova" },
