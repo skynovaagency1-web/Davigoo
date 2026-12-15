@@ -30,6 +30,7 @@ export default defineConfig({
         contact: path.resolve(__dirname, "contact.html"),
         about: path.resolve(__dirname, "a-propos.html"),
         prices: path.resolve(__dirname, "tarifs.html"),
+        nova: path.resolve(__dirname, "test-nova.html"),
       },
     },
   },
