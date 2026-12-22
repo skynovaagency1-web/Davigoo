@@ -3,9 +3,11 @@
 // prices are computed here and never trusted from the app.
 import { requireAuth, isStaff, type Auth } from "./auth";
 import { ApiError, body, hmac, isUnique, json, num, nowIso, row, rows, setting, str, type Env } from "./lib";
+import { TARIFF, isNightHour, tariffPrice } from "../../src/lib/tariff";
 
 const ACTIVE_DRIVER = "('accepted','arriving','in_progress')";
-const CATEGORIES: Record<string, number> = { standard: 1, confort: 1.3, van: 1.55 };
+
+const CATEGORIES: Record<string, number> = TARIFF.factors;
 
 /** SQL: true when driver `d` has a photo and a complete, unexpired checklist. */
 export const CHECKS_OK = `(d.photo_path is not null and exists (
@@ -215,14 +217,13 @@ export async function appRoutes(env: Env, req: Request, path: string): Promise<R
     if (km < 0.3) throw new ApiError("same_place");
     if (km > 150) throw new ApiError("too_far");
     const h = parisHour();
-    const night = h >= 21 || h < 6;
-    const raw = (4 + km * 1.9) * factor * (night ? 1.2 : 1);
+    const night = isNightHour(h);
     try {
       const r = await ride(
         env,
         `insert into rides (passenger_id, pickup_label, pickup_lat, pickup_lng, dropoff_label, dropoff_lat, dropoff_lng, category, km, minutes, price_estimate, night)
          values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) returning *`,
-        uid, pl, plat, plng, dl, dlat, dlng, String(b.category), Math.round(km * 10) / 10, Math.round((km / 24) * 60 + 3), Math.max(8, Math.round(raw * 2) / 2), night ? 1 : 0,
+        uid, pl, plat, plng, dl, dlat, dlng, String(b.category), Math.round(km * 10) / 10, Math.round((km / 24) * 60 + 3), tariffPrice(km, factor, night), night ? 1 : 0,
       );
       return json({ ride: r });
     } catch (e) {

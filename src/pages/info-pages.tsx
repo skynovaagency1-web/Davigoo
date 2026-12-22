@@ -4,6 +4,7 @@ import { PageShell } from "@/components/page-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { glassInputClass as inputClass } from "@/components/ui/consent";
 import { CATEGORIES, PLACES, estimateRide } from "@/lib/demo-data";
+import { TARIFF } from "@/lib/tariff";
 import VitraPricing, { type VitraPlan } from "@/components/ui/vitra-glass-pricing";
 import { PLACE_PHOTOS } from "@/lib/place-photos";
 import { api } from "@/lib/api";
@@ -259,7 +260,7 @@ export function PricesPage() {
           items={[
             { icon: MapPin, title: "La distance", text: "Le trajet entre le départ et l'arrivée que vous indiquez." },
             { icon: Clock, title: "La durée estimée", text: "Le temps prévu selon le trajet, affiché avec le prix." },
-            { icon: Moon, title: "La nuit", text: "Un supplément de nuit est prévu entre 21 h et 6 h, affiché à l'avance." },
+            { icon: Moon, title: "La nuit", text: `Un supplément de nuit est prévu entre ${TARIFF.nightStart} h et ${TARIFF.nightEnd} h, affiché à l'avance.` },
           ]}
         />
       </Block>
@@ -275,10 +276,10 @@ export function PricesPage() {
           frenchFormat
           ctaLabel="Rejoindre la liste"
           labels={{
-            switch: "Tarif de nuit (21 h – 6 h)",
+            switch: `Tarif de nuit (${TARIFF.nightStart} h – ${TARIFF.nightEnd} h)`,
             per: "",
             meta: (_p, night) => (night ? "Exemple de nuit, prix fictif" : "Exemple de jour, prix fictif"),
-            badge: "+20 %",
+            badge: `+${Math.round(TARIFF.nightSurcharge * 100)} %`,
             popular: "Le plus demandé",
             free: "Gratuit",
             done: "C'est noté",
