@@ -1,4 +1,5 @@
 // Fictitious demo data. Nothing here comes from a real routing, pricing or dispatch service.
+import { TARIFF, isNightHour, tariffPrice } from "./tariff";
 
 export type Place = { id: string; label: string; short: string; lat: number; lng: number };
 
@@ -18,9 +19,9 @@ export const PLACES: Place[] = [
 export type Category = { id: "standard" | "confort" | "van"; label: string; hint: string; seats: number; factor: number };
 
 export const CATEGORIES: Category[] = [
-  { id: "standard", label: "Standard", hint: "Berline, 4 places", seats: 4, factor: 1 },
-  { id: "confort", label: "Confort", hint: "Berline premium", seats: 4, factor: 1.3 },
-  { id: "van", label: "Van", hint: "Jusqu'à 7 places", seats: 7, factor: 1.55 },
+  { id: "standard", label: "Standard", hint: "Berline, 4 places", seats: 4, factor: TARIFF.factors.standard },
+  { id: "confort", label: "Confort", hint: "Berline premium", seats: 4, factor: TARIFF.factors.confort },
+  { id: "van", label: "Van", hint: "Jusqu'à 7 places", seats: 7, factor: TARIFF.factors.van },
 ];
 
 function haversineKm(a: Place, b: Place) {
@@ -50,9 +51,8 @@ export function estimateBetween(from: Place, to: Place, categoryId: Category["id
   if (km < 0.3) return null;
   const minutes = Math.round((km / 24) * 60 + 3);
   const hour = time ? Number(time.split(":")[0]) : new Date().getHours();
-  const night = hour >= 21 || hour < 6;
-  const raw = (4 + km * 1.9) * cat.factor * (night ? 1.2 : 1);
-  const price = Math.max(8, Math.round(raw * 2) / 2);
+  const night = isNightHour(hour);
+  const price = tariffPrice(km, cat.factor, night);
   return { km: Math.round(km * 10) / 10, minutes, price, night };
 }
 
