@@ -58,4 +58,4 @@ npm run dev                                                       # live-reload 
 
 ## Demo data
 
-Places, sample drivers and the example tariff live in `src/lib/demo-data.ts`. Prices use straight-line distance × 1.35; they are estimates.
+Places and sample drivers live in `src/lib/demo-data.ts`. The tariff (pick-up, per km, minimum, night surcharge and hours, vehicle multipliers) lives in `src/lib/tariff.ts` and is shared by the site, `/tarifs` and the ride API in `worker/src/app.ts`: change the rates there only. Distance is straight-line × 1.35, so prices are estimates.
