@@ -27,7 +27,7 @@ On GitHub, open the pull request and click **Merge pull request**, then **Confir
    - **Build command** is `npm run build`.
    - **Deploy command** is `npx wrangler deploy`.
    If the repository is not connected, click **Connect**, choose **GitHub**, pick **Davigoo**, then fill in the two commands above.
-   The repository was renamed from Mova to Davigoo. If **Build** shows "disconnected from your Git account", click **Manage** and give the Cloudflare GitHub app access to **Davigoo**.
+   The Worker builds from **skynovaagency1-web/Davigoo** (renamed from Mova; reconnected under the new name on 26 December 2026). If **Build** shows "disconnected from your Git account" or the old name, click **Disconnect**, then **Connect** and pick **Davigoo** (branch `main`).
 
 ## 3. Add the setup code
 
@@ -61,7 +61,7 @@ once you add your own domain, change that line (or tell Claude the address and i
 
 ## Optional
 
-- **Your own domain** (for example `mova-besancon.fr`): **mova** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
+- **Your own domain** (for example `davigoo.com`): **davigoo** → **Settings** → **Domains & Routes** → **+ Add** → **Custom domain**.
   The domain has to be on Cloudflare first (**Add a domain** on the account home).
 - **Password-reset e-mails** go through Resend (free up to 3,000 e-mails a month), sent from `noreply@davigoo.com`:
   1. Create an account at resend.com, open **Domains** → **Add Domain**, type `davigoo.com`. Choose **Sign in to Cloudflare**
